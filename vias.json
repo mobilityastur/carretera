@@ -1,0 +1,356 @@
+{
+ "A-231": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "fog",
+   "poorEnvironment",
+   "visibilityReduced"
+  ]
+ },
+ "A-6": {
+  "incidencias": 7,
+  "camaras": 37,
+  "tipos": [
+   "fog",
+   "laneClosures",
+   "poorEnvironment",
+   "roadMaintenance",
+   "roadworks",
+   "vehicleObstruction",
+   "vehicleStuck",
+   "visibilityReduced"
+  ]
+ },
+ "A-64": {
+  "incidencias": 2,
+  "camaras": 1,
+  "tipos": [
+   "laneClosures",
+   "roadMaintenance",
+   "roadworks"
+  ]
+ },
+ "A-66": {
+  "incidencias": 1,
+  "camaras": 24,
+  "tipos": [
+   "fog",
+   "poorEnvironment",
+   "visibilityReduced"
+  ]
+ },
+ "A-67": {
+  "incidencias": 22,
+  "camaras": 12,
+  "tipos": [
+   "carriagewayClosures",
+   "doNotUseSpecifiedLanesOrCarriageways",
+   "laneClosures",
+   "roadMaintenance",
+   "roadworks",
+   "speedRestrictionInOperation",
+   "useOfSpecifiedLanesOrCarriagewaysAllowed"
+  ]
+ },
+ "A-8": {
+  "incidencias": 4,
+  "camaras": 56,
+  "tipos": [
+   "damagedRoadSurface",
+   "fog",
+   "infrastructureDamageObstruction",
+   "laneClosures",
+   "poorEnvironment",
+   "roadMaintenance",
+   "roadSurfaceInPoorCondition",
+   "roadworks",
+   "visibilityReduced"
+  ]
+ },
+ "AG-64": {
+  "incidencias": 0,
+  "camaras": 1,
+  "tipos": []
+ },
+ "AI-81": {
+  "incidencias": 0,
+  "camaras": 2,
+  "tipos": []
+ },
+ "AP-66": {
+  "incidencias": 1,
+  "camaras": 55,
+  "tipos": [
+   "objectOnTheRoad",
+   "obstruction",
+   "snowploughsInUse"
+  ]
+ },
+ "AS-114": {
+  "incidencias": 0,
+  "camaras": 1,
+  "tipos": []
+ },
+ "AS-116": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "AS-12": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "environmentalObstruction",
+   "rockfalls",
+   "singleAlternateLineTraffic"
+  ]
+ },
+ "AS-15": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "environmentalObstruction",
+   "rockfalls",
+   "slowTraffic"
+  ]
+ },
+ "AS-262": {
+  "incidencias": 0,
+  "camaras": 3,
+  "tipos": []
+ },
+ "AS-269": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "AS-II": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "laneClosures",
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "CA-135": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "CA-300": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "CG-2.2": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "CO-4": {
+  "incidencias": 0,
+  "camaras": 3,
+  "tipos": []
+ },
+ "GJ-81": {
+  "incidencias": 0,
+  "camaras": 1,
+  "tipos": []
+ },
+ "LE-420": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "LE-4404": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "LE-441": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "LE-473": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "frost",
+   "poorEnvironment"
+  ]
+ },
+ "LE-5238": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "roadClosed",
+   "roadMaintenance",
+   "roadworks"
+  ]
+ },
+ "LE-723": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "environmentalObstruction",
+   "flooding"
+  ]
+ },
+ "LU-540": {
+  "incidencias": 2,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "LU-P-1611": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "damagedRoadSurface",
+   "infrastructureDamageObstruction"
+  ]
+ },
+ "LU-P-1801": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "carriagewayClosures",
+   "roadMaintenance",
+   "roadworks"
+  ]
+ },
+ "MO-5": {
+  "incidencias": 2,
+  "camaras": 0,
+  "tipos": [
+   "carriagewayClosures",
+   "roadMaintenance",
+   "roadworks"
+  ]
+ },
+ "N-120": {
+  "incidencias": 3,
+  "camaras": 2,
+  "tipos": [
+   "accident",
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "N-536": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "laneClosures",
+   "roadMaintenance",
+   "roadworks"
+  ]
+ },
+ "N-6": {
+  "incidencias": 1,
+  "camaras": 5,
+  "tipos": [
+   "fog",
+   "poorEnvironment",
+   "visibilityReduced"
+  ]
+ },
+ "N-601": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "fog",
+   "poorEnvironment",
+   "visibilityReduced"
+  ]
+ },
+ "N-611": {
+  "incidencias": 5,
+  "camaras": 0,
+  "tipos": [
+   "carriagewayClosures",
+   "roadMaintenance",
+   "roadworks",
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ },
+ "N-621": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "environmentalObstruction",
+   "narrowLanes",
+   "rockfalls"
+  ]
+ },
+ "N-627": {
+  "incidencias": 0,
+  "camaras": 1,
+  "tipos": []
+ },
+ "N-630": {
+  "incidencias": 1,
+  "camaras": 2,
+  "tipos": [
+   "roadMaintenance",
+   "roadworks",
+   "singleAlternateLineTraffic"
+  ]
+ },
+ "N-632": {
+  "incidencias": 2,
+  "camaras": 3,
+  "tipos": [
+   "carriagewayClosures",
+   "roadMaintenance",
+   "roadworks"
+  ]
+ },
+ "N-634": {
+  "incidencias": 1,
+  "camaras": 5,
+  "tipos": [
+   "environmentalObstruction",
+   "laneClosures",
+   "rockfalls"
+  ]
+ },
+ "NV-2": {
+  "incidencias": 1,
+  "camaras": 0,
+  "tipos": [
+   "vehicleObstruction",
+   "vehicleStuck"
+  ]
+ }
+}
