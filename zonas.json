@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Cada zona: carreteras que la forman, recuadro geográfico [latMin, lonMin, latMax, lonMax] y puntos para cruzar con los avisos de AEMET. 'aemet': códigos de zona de aviso que siempre afectan a la zona. Cámaras: se eligen solas (carretera de la zona dentro del recuadro), 8 por defecto o 'maxCamaras'; 'foco' reserva parte de ellas para un subtramo crítico; 'orden' ordena la lista (lat- de norte a sur, lon- de este a oeste, lon+ de oeste a este); 'camaras' fija ids a mano.",
+  "_ayuda": "Cada zona: carreteras que la forman, recuadro geográfico [latMin, lonMin, latMax, lonMax] y puntos para cruzar con los avisos de AEMET. 'aemet': códigos de zona de aviso que siempre afectan a la zona. 'alternativas': ids de zonas alternativas. 'hitos': tramos [kmIni, kmFin, nombre] para etiquetar cámaras. Cámaras: se eligen solas (carretera de la zona dentro del recuadro), 8 por defecto o 'maxCamaras'; 'foco' reserva parte de ellas para un subtramo crítico; 'orden' ordena la lista (lat- de norte a sur, lon- de este a oeste, lon+ de oeste a este); 'camaras' fija ids a mano.",
   "zonas": [
     {
       "id": "pajares",
@@ -33,6 +33,14 @@
       "aemet": [
         "633305",
         "672401"
+      ],
+      "alternativas": [
+        "huerna"
+      ],
+      "hitos": [
+        [76, 84, "Subida Pajares"],
+        [84, 90, "Alto de Pajares"],
+        [90, 108, "Busdongo / La Pola"]
       ]
     },
     {
@@ -46,7 +54,7 @@
       ],
       "tramo": "Campomanes ↔ La Magdalena ↔ León",
       "bbox": [
-        42.55,
+        42.5,
         -5.96,
         43.1,
         -5.5
@@ -73,17 +81,31 @@
         "633305",
         "672401"
       ],
+      "alternativas": [
+        "pajares"
+      ],
       "maxCamaras": 12,
       "foco": {
         "nombre": "lado leonés",
         "bbox": [
-          42.55,
+          42.5,
           -5.92,
           42.98,
           -5.5
         ],
         "camaras": 6
-      }
+      },
+      "hitos": [
+        [65, 70, "Campomanes"],
+        [70, 77, "Subida Huerna"],
+        [77, 83, "Túnel del Negrón (Ast.)"],
+        [83, 88, "Túnel del Negrón (León)"],
+        [88, 97, "Caldas de Luna"],
+        [97, 108, "Barrios de Luna"],
+        [108, 126, "La Magdalena"],
+        [126, 143, "Acceso León"],
+        [143, 165, "León (A-66)"]
+      ]
     },
     {
       "id": "san-isidro",
@@ -162,7 +184,7 @@
         42.88,
         -6.38,
         43.12,
-        -6.1
+        -6.12
       ],
       "puntos": [
         [
@@ -193,7 +215,7 @@
       "bbox": [
         42.88,
         -6.6,
-        43.12,
+        43.32,
         -6.28
       ],
       "puntos": [
@@ -289,6 +311,10 @@
       ],
       "puntos": [
         [
+          43.51,
+          -5.6
+        ],
+        [
           43.47,
           -5.3
         ],
@@ -298,10 +324,26 @@
         ],
         [
           43.38,
-          -4.3
+          -4.4
+        ],
+        [
+          43.35,
+          -4.05
         ]
       ],
-      "orden": "lon+"
+      "aemet": [
+        "663903"
+      ],
+      "orden": "lon+",
+      "hitos": [
+        [225, 240, "Torrelavega"],
+        [240, 265, "Treceño / Cabezón"],
+        [265, 285, "Unquera / San Vicente"],
+        [285, 315, "Llanes"],
+        [315, 340, "Ribadesella"],
+        [340, 370, "Villaviciosa"],
+        [370, 386, "Gijón"]
+      ]
     },
     {
       "id": "a8-occidente",
@@ -320,34 +362,55 @@
       ],
       "puntos": [
         [
-          43.55,
-          -6.1
-        ],
-        [
           43.53,
-          -6.8
+          -5.92
         ],
         [
-          43.43,
-          -7.36
+          43.55,
+          -6.3
+        ],
+        [
+          43.54,
+          -6.95
+        ],
+        [
+          43.42,
+          -7.35
         ],
         [
           43.32,
           -7.62
         ]
       ],
+      "aemet": [
+        "712701"
+      ],
+      "alternativas": [
+        "n634-mondonedo"
+      ],
       "orden": "lon-",
       "maxCamaras": 12,
       "foco": {
         "nombre": "Mondoñedo",
         "bbox": [
-          43.33,
-          -7.55,
-          43.52,
-          -7.2
+          43.34,
+          -7.52,
+          43.49,
+          -7.28
         ],
-        "camaras": 6
-      }
+        "camaras": 7
+      },
+      "hitos": [
+        [385, 405, "Gijón / Avilés"],
+        [405, 435, "Soto del Barco / Muros"],
+        [435, 495, "Occidente astur"],
+        [495, 515, "Ribadeo"],
+        [515, 532, "Barreiros / Lourenzá"],
+        [532, 540, "Mondoñedo"],
+        [540, 554, "Alto de O Fiouco"],
+        [554, 570, "Abadín"],
+        [570, 595, "Vilalba / Baamonde"]
+      ]
     },
     {
       "id": "a66",
@@ -359,7 +422,7 @@
       ],
       "tramo": "Gijón ↔ Oviedo ↔ Campomanes",
       "bbox": [
-        43.08,
+        43.1,
         -5.95,
         43.56,
         -5.62
@@ -373,6 +436,13 @@
           43.2,
           -5.8
         ]
+      ],
+      "hitos": [
+        [10, 22, "Gijón / Serín"],
+        [22, 36, "Oviedo"],
+        [36, 48, "Olloniego / Mieres"],
+        [48, 58, "Mieres"],
+        [58, 66, "Pola de Lena / Campomanes"]
       ]
     },
     {
@@ -396,6 +466,216 @@
           -6.1
         ]
       ]
+    },
+    {
+      "id": "a64",
+      "nombre": "A-64",
+      "titulo": "A-64 (Oviedo ↔ Villaviciosa)",
+      "tipo": "autovia",
+      "carreteras": [
+        "A-64"
+      ],
+      "tramo": "Oviedo ↔ Pola de Siero ↔ Villaviciosa",
+      "bbox": [
+        43.34,
+        -5.85,
+        43.48,
+        -5.42
+      ],
+      "puntos": [
+        [
+          43.39,
+          -5.68
+        ],
+        [
+          43.43,
+          -5.5
+        ]
+      ],
+      "orden": "lon+"
+    },
+    {
+      "id": "as-central",
+      "nombre": "AS-I / AS-II",
+      "titulo": "Autovías centrales (AS-I y AS-II)",
+      "tipo": "autovia",
+      "carreteras": [
+        "AS-I",
+        "AS-II",
+        "AS-1",
+        "AS-2"
+      ],
+      "tramo": "Gijón ↔ Oviedo ↔ Mieres",
+      "bbox": [
+        43.24,
+        -5.9,
+        43.55,
+        -5.62
+      ],
+      "puntos": [
+        [
+          43.45,
+          -5.76
+        ],
+        [
+          43.33,
+          -5.75
+        ]
+      ]
+    },
+    {
+      "id": "n634-mondonedo",
+      "nombre": "Desvío Mondoñedo",
+      "titulo": "Desvío Mondoñedo (N-634)",
+      "tipo": "limitrofe",
+      "carreteras": [
+        "N-634"
+      ],
+      "tramo": "Mondoñedo ↔ Abadín (alternativa O Fiouco)",
+      "bbox": [
+        43.33,
+        -7.55,
+        43.56,
+        -7.12
+      ],
+      "puntos": [
+        [
+          43.45,
+          -7.35
+        ],
+        [
+          43.39,
+          -7.41
+        ]
+      ],
+      "aemet": [
+        "712701"
+      ],
+      "alternativas": [
+        "a8-occidente"
+      ],
+      "orden": "lon-",
+      "maxCamaras": 6,
+      "hitos": [
+        [555, 575, "Barreiros / Lourenzá"],
+        [575, 592, "Mondoñedo"],
+        [592, 608, "A Xesta / Abadín"]
+      ]
+    },
+    {
+      "id": "a6-lugo",
+      "nombre": "A-6 (Lugo)",
+      "titulo": "A-6 (Baamonde ↔ Lugo ↔ Pedrafita)",
+      "tipo": "limitrofe",
+      "carreteras": [
+        "A-6"
+      ],
+      "tramo": "Baamonde ↔ Lugo ↔ Pedrafita",
+      "bbox": [
+        42.65,
+        -7.86,
+        43.22,
+        -6.95
+      ],
+      "puntos": [
+        [
+          43.15,
+          -7.75
+        ],
+        [
+          43.0,
+          -7.52
+        ],
+        [
+          42.73,
+          -7.02
+        ]
+      ],
+      "orden": "lon+",
+      "maxCamaras": 8,
+      "hitos": [
+        [425, 445, "Pedrafita do Cebreiro"],
+        [445, 485, "Becerreá / Baralla"],
+        [485, 515, "Lugo"],
+        [515, 535, "Baamonde"]
+      ]
+    },
+    {
+      "id": "a67-cantabria",
+      "nombre": "A-67 (Cantabria)",
+      "titulo": "A-67 (Torrelavega ↔ Reinosa)",
+      "tipo": "limitrofe",
+      "carreteras": [
+        "A-67"
+      ],
+      "tramo": "Torrelavega ↔ Reinosa ↔ Aguilar",
+      "bbox": [
+        42.78,
+        -4.3,
+        43.44,
+        -3.92
+      ],
+      "puntos": [
+        [
+          43.33,
+          -4.05
+        ],
+        [
+          43.02,
+          -4.12
+        ],
+        [
+          42.86,
+          -4.16
+        ]
+      ],
+      "aemet": [
+        "663903",
+        "673401"
+      ],
+      "orden": "lat-",
+      "maxCamaras": 8,
+      "hitos": [
+        [175, 195, "Torrelavega"],
+        [150, 175, "Los Corrales / Pesquera"],
+        [125, 150, "Reinosa / Hoces"],
+        [100, 125, "Aguilar / Palencia"]
+      ]
+    },
+    {
+      "id": "hermida",
+      "nombre": "La Hermida",
+      "titulo": "Desfiladero de la Hermida (N-621)",
+      "tipo": "limitrofe",
+      "carreteras": [
+        "N-621"
+      ],
+      "tramo": "Panes ↔ Potes ↔ San Glorio",
+      "bbox": [
+        42.95,
+        -4.9,
+        43.35,
+        -4.52
+      ],
+      "puntos": [
+        [
+          43.26,
+          -4.63
+        ],
+        [
+          43.15,
+          -4.62
+        ],
+        [
+          43.06,
+          -4.77
+        ]
+      ],
+      "aemet": [
+        "633305",
+        "672401"
+      ],
+      "orden": "lat-"
     }
   ]
 }
