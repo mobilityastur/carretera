@@ -1,7 +1,7 @@
 {
   "name": "Carretera · Asturias",
   "short_name": "Carretera",
-  "description": "Estado de los puertos y autovías de Asturias",
+  "description": "Estado de los puertos, autovías y accesos limítrofes de Asturias",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
