@@ -208,7 +208,7 @@ h2 { margin: 0 0 2px; font: 600 20px/1.2 var(--estrecha); letter-spacing: .04em;
 .n2 .etq, .etq.n2 { color: var(--rojo-txt); }
 .obras .etq, .etq.obras { color: var(--obras-txt); }
 
-.copo { display: inline-flex; align-items: center; gap: 2px; vertical-align: -2px; margin-left: 5px; color: var(--nieve-activa); }
+.copo { display: inline-flex; align-items: center; gap: 2px; vertical-align: -2px; margin-left: 5px; color: var(--nieve-activa); white-space: nowrap; }
 .copo svg { width: 15px; height: 15px; }
 .copo.prev { color: var(--nieve-prev); }
 .copo.prev small { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
@@ -289,7 +289,7 @@ dialog#visor form { position: absolute; top: 8px; right: 8px; margin: 0; z-index
 .cerrar { width: 42px; height: 42px; border-radius: 21px; border: 0; background: rgba(0, 0, 0, .65); color: #FFF; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
 /* mapa */
-main.modo-mapa { height: calc(100dvh - 68px - env(safe-area-inset-bottom)); min-height: 480px; padding-bottom: 10px; display: flex; flex-direction: column; overflow: hidden; }
+main.modo-mapa { flex: none; height: calc(100dvh - 70px - env(safe-area-inset-bottom)); min-height: 460px; padding-bottom: 8px; display: flex; flex-direction: column; overflow: hidden; }
 .vista-mapa { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .vista-mapa .cabecera { padding-bottom: 6px; }
 .vista-mapa .mapa-controles { padding-bottom: 8px; }

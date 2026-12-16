@@ -57,7 +57,7 @@ self.addEventListener("fetch", (e) => {
   }
 
   // Stale-While-Revalidate para activos propios (respuesta inmediata en zonas de baja cobertura)
-  const red = fetch(req, { cache: "no-cache" }).then((res) => {
+  const actualizar = () => fetch(req, { cache: "no-cache" }).then((res) => {
     if (res.ok) {
       const copia = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copia));
@@ -67,10 +67,10 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) {
-        e.waitUntil(red.catch(() => {}));
+        e.waitUntil(actualizar().catch(() => {}));
         return cached;
       }
-      return red.catch(() => (req.mode === "navigate" ? caches.match("index.html") : Response.error()));
+      return actualizar().catch(() => (req.mode === "navigate" ? caches.match("index.html") : Response.error()));
     })
   );
 });
