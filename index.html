@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carretera · Asturias</title>
-<meta name="description" content="Estado de los puertos y autovías de Asturias: incidencias y cámaras de la DGT y avisos de AEMET.">
+<meta name="description" content="Estado de los puertos, autovías y accesos limítrofes de Asturias: incidencias y cámaras de la DGT y avisos de AEMET.">
 <meta name="theme-color" content="#14171B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carretera">
+<script>try{if(localStorage.getItem("carretera:tema")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F4F6F8";}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -16,22 +17,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=10">
 </head>
 <body>
 <div class="app">
-  <main id="vista" aria-live="polite">
+  <main id="vista" tabindex="-1" aria-live="polite">
     <p class="cargando">Cargando el estado de las carreteras…</p>
   </main>
   <nav class="pestanas" aria-label="Secciones">
     <a href="#/" data-tab="zonas">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5M20 19 14 5M12 7v2M12 12v2M12 17v2"/></svg>Zonas</a>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5M20 19 14 5M12 7v2M12 12v2M12 17v2"/></svg><span>Zonas</span></a>
     <a href="#/mapa" data-tab="mapa">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</a>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Mapa</span></a>
     <a href="#/camaras" data-tab="camaras">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg>Cámaras</a>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg><span>Cámaras</span></a>
     <a href="#/avisos" data-tab="avisos">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Avisos</a>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span>Avisos</span></a>
   </nav>
 </div>
 
@@ -51,11 +52,24 @@
 <dialog id="visor" aria-label="Cámara ampliada">
   <form method="dialog"><button class="cerrar" aria-label="Cerrar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
-  <img alt="">
-  <p class="pie"></p>
+  <div class="visor-media">
+    <img alt="" referrerpolicy="no-referrer">
+  </div>
+  <div class="visor-pie">
+    <p class="pie"></p>
+    <div class="visor-barra">
+      <button type="button" class="visor-ant" aria-label="Cámara anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Anterior</span></button>
+      <span class="visor-cont" aria-live="polite"></span>
+      <button type="button" class="visor-recargar" aria-label="Recargar fotograma" title="Recargar fotograma">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg><span>Recargar</span></button>
+      <button type="button" class="visor-sig" aria-label="Cámara siguiente">
+        <span>Siguiente</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>
