@@ -23,28 +23,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Recuperar datos anteriores (por si una fuente falla)
         run: |
           mkdir -p previo
           if git fetch --depth=1 origin datos; then
-            git show origin/datos:cache.json > previo/cache.json || true
+            git show origin/datos:cache.json.gz > previo/cache.json.gz 2>/dev/null || \
+              git show origin/datos:cache.json > previo/cache.json 2>/dev/null || true
+            git show origin/datos:estado.json > previo/estado.json 2>/dev/null || true
           fi
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
 
       - name: Descargar DGT y AEMET
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
-        run: python scripts/actualizar.py --salida out --previo previo
+        run: python3 scripts/actualizar.py --salida out --previo previo --solo-si-cambia
 
       - name: Publicar en la rama datos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ -f out/NO_PUSH ]; then
+            echo "Sin cambios relevantes; se omite push"
+            exit 0
+          fi
           cd out
           git init -q -b datos
           git config user.name "github-actions[bot]"

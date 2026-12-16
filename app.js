@@ -21,6 +21,8 @@ let capaOsm = null;
 let grupoInc = null;
 let grupoCam = null;
 let cargandoRed = false;
+let ultimoFetchMs = 0;
+let leafletPromesa = null;
 let visorLista = [];
 let visorIdx = 0;
 
@@ -132,17 +134,56 @@ function aplicarTema(tema) {
   if (mapa && !capaOsm) actualizarCapaMapa();
 }
 
-// ---------- carga ----------
+// ---------- carga y Leaflet diferido ----------
+const LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+const LEAFLET_CSS_SRI = "sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==";
+const LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+const LEAFLET_JS_SRI = "sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==";
+
+function cargarLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (leafletPromesa) return leafletPromesa;
+  leafletPromesa = new Promise((resolve, reject) => {
+    if (!document.querySelector(`link[href="${LEAFLET_CSS}"]`)) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = LEAFLET_CSS;
+      link.integrity = LEAFLET_CSS_SRI;
+      link.crossOrigin = "anonymous";
+      document.head.appendChild(link);
+    }
+    const script = document.createElement("script");
+    script.src = LEAFLET_JS;
+    script.integrity = LEAFLET_JS_SRI;
+    script.crossOrigin = "anonymous";
+    script.onload = () => (window.L ? resolve() : reject(new Error("Leaflet no disponible")));
+    script.onerror = () => { leafletPromesa = null; reject(new Error("Error cargando Leaflet")); };
+    document.head.appendChild(script);
+  });
+  return leafletPromesa;
+}
+
+function actualizarHoraUI() {
+  if (!estado) return;
+  const el = document.querySelector(".hora");
+  if (el) el.textContent = `Actualizado ${hace(estado.actualizado)} · DGT y AEMET`;
+}
+
 async function cargar({ manual = false } = {}) {
   if (cargandoRed && !manual) return;
   cargandoRed = true;
   const btnRef = document.getElementById("btn-refrescar");
   if (btnRef) btnRef.classList.add("girando");
+  const prevEstado = estado;
+  const prevActualizado = estado?.actualizado;
   try {
-    const cubo = manual ? Date.now() : Math.floor(Date.now() / 60000);
-    const r = await fetch(`${URL_DATOS}?t=${cubo}`, { cache: "no-store" });
+    const cubo = manual ? Date.now() : Math.floor(Date.now() / 300000);
+    const opts = manual ? { cache: "no-cache" } : {};
+    const r = await fetch(`${URL_DATOS}?t=${cubo}`, opts);
     if (!r.ok) throw new Error(r.status);
-    estado = await r.json();
+    const nuevo = await r.json();
+    ultimoFetchMs = Date.now();
+    estado = nuevo;
     try { localStorage.setItem("carretera:ultimo", JSON.stringify(estado)); } catch (e) { /* sin almacenamiento */ }
   } catch (e) {
     if (!estado) {
@@ -157,7 +198,15 @@ async function cargar({ manual = false } = {}) {
     const btnNow = document.getElementById("btn-refrescar");
     if (btnNow) btnNow.classList.remove("girando");
   }
-  pintar();
+
+  const cambio = !prevEstado || estado.actualizado !== prevActualizado;
+  if (location.hash.startsWith("#/mapa") && mapa && !manual) {
+    actualizarHoraUI();
+    if (cambio) dibujarCapasMapa();
+    return;
+  }
+  if (manual || cambio) pintar();
+  else actualizarHoraUI();
 }
 
 // ---------- vistas ----------
@@ -491,6 +540,30 @@ function dibujarCapasMapa() {
   }
 }
 
+function iniciarMapa() {
+  const cont = document.getElementById("mapa");
+  if (!cont || !window.L || !estado) return;
+  cont.innerHTML = "";
+  if (mapa) { mapa.remove(); mapa = null; }
+  mapa = L.map("mapa", { zoomControl: true, attributionControl: true, zoomSnap: 0.5 }).setView([43.18, -5.85], 8);
+  capaBase = capaRef = capaOsm = grupoInc = grupoCam = null;
+  actualizarCapaMapa();
+  aplicarEncuadreMapa(encuadreMapa);
+
+  const bordeColor = temaActual() === "light" ? "#FFFFFF" : "#14171B";
+  for (const z of estado.zonas) {
+    const [la, lo] = z.centro;
+    L.circleMarker([la, lo], {
+      radius: z.tipo === "autovia" || z.tipo === "limitrofe" ? 9 : 11,
+      color: bordeColor, weight: 3, fillColor: colorZonaHex(z), fillOpacity: 1,
+    }).addTo(mapa)
+      .bindTooltip(z.nombre, { direction: "top", offset: [0, -8] })
+      .bindPopup(`<strong>${esc(z.nombre)}</strong><br>${esc(z.estado)}${z.nivel ? " · " + esc(z.resumen) : ""}<br><a href="#/zona/${esc(z.id)}">Ver detalle</a>`);
+  }
+  dibujarCapasMapa();
+  requestAnimationFrame(() => { if (mapa) mapa.invalidateSize(false); });
+}
+
 function vistaMapa() {
   const presetBtn = (id, txt) => `<button type="button" data-encuadre="${id}" aria-pressed="${encuadreMapa === id}">${txt}</button>`;
   vista.innerHTML = `<div class="vista-mapa">
@@ -526,25 +599,17 @@ function vistaMapa() {
     dibujarCapasMapa();
   }));
 
-  if (!window.L) { document.getElementById("mapa").innerHTML = '<p class="vacio">No se ha podido cargar el mapa.</p>'; return; }
-  if (mapa) { mapa.remove(); mapa = null; }
-  mapa = L.map("mapa", { zoomControl: true, attributionControl: true, zoomSnap: 0.5 }).setView([43.18, -5.85], 8);
-  capaBase = capaRef = capaOsm = grupoInc = grupoCam = null;
-  actualizarCapaMapa();
-  aplicarEncuadreMapa(encuadreMapa);
-
-  const bordeColor = temaActual() === "light" ? "#FFFFFF" : "#14171B";
-  for (const z of estado.zonas) {
-    const [la, lo] = z.centro;
-    L.circleMarker([la, lo], {
-      radius: z.tipo === "autovia" || z.tipo === "limitrofe" ? 9 : 11,
-      color: bordeColor, weight: 3, fillColor: colorZonaHex(z), fillOpacity: 1,
-    }).addTo(mapa)
-      .bindTooltip(z.nombre, { direction: "top", offset: [0, -8] })
-      .bindPopup(`<strong>${esc(z.nombre)}</strong><br>${esc(z.estado)}${z.nivel ? " · " + esc(z.resumen) : ""}<br><a href="#/zona/${esc(z.id)}">Ver detalle</a>`);
+  if (!window.L) {
+    document.getElementById("mapa").innerHTML = '<p class="cargando">Cargando mapa…</p>';
+    cargarLeaflet().then(() => {
+      if (location.hash.startsWith("#/mapa")) iniciarMapa();
+    }).catch(() => {
+      const cont = document.getElementById("mapa");
+      if (cont) cont.innerHTML = '<p class="vacio">No se ha podido cargar el mapa.</p>';
+    });
+    return;
   }
-  dibujarCapasMapa();
-  requestAnimationFrame(() => { if (mapa) mapa.invalidateSize(false); });
+  iniciarMapa();
 }
 
 function pie() {
@@ -649,8 +714,21 @@ vista.addEventListener("click", (e) => {
 });
 
 addEventListener("hashchange", () => { pintar({ enfocar: true }); scrollTo(0, 0); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  actualizarHoraUI();
+  if (Date.now() - ultimoFetchMs >= 60000) cargar();
+});
+setInterval(() => { if (!document.hidden) actualizarHoraUI(); }, 60000);
 setInterval(() => { if (!document.hidden && !location.hash.startsWith("#/mapa")) cargar(); }, REFRESCO_MS);
+
+try {
+  const guardado = JSON.parse(localStorage.getItem("carretera:ultimo") || "null");
+  if (guardado && guardado.zonas) {
+    estado = guardado;
+    pintar();
+  }
+} catch (e) { /* modo privado */ }
 cargar();
 
 // ---------- instalación ----------
